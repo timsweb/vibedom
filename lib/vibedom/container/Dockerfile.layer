@@ -37,6 +37,9 @@ ENV PATH="/root/.local/bin:$PATH"
 # vanish from `vibedom shell`/`attach`). Parity with Dockerfile.alpine.
 RUN echo 'export PATH="/root/.local/bin:$PATH"' > /etc/profile.d/local-bin.sh
 
+# Sandbox rules for Claude Code: managed memory, loaded for every repository
+COPY sandbox-claude.md /etc/claude-code/CLAUDE.md
+
 # Create required vibedom mount points
 RUN mkdir -p /usr/local/share/ca-certificates /work /mnt/config
 

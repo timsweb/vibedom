@@ -28,6 +28,9 @@ ENV PATH="/root/.local/bin:$PATH"
 # which resets PATH, dropping the ENV above)
 RUN echo 'export PATH="/root/.local/bin:$PATH"' > /etc/profile.d/local-bin.sh
 
+# Sandbox rules for Claude Code: managed memory, loaded for every repository
+COPY sandbox-claude.md /etc/claude-code/CLAUDE.md
+
 # Create directories
 RUN mkdir -p /work /mnt/config /var/log/vibedom
 

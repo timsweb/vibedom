@@ -70,3 +70,27 @@ def test_layer_apk_branch_installs_openssh_client():
 
 def test_layer_apt_is_noninteractive():
     assert 'DEBIAN_FRONTEND=noninteractive' in LAYER.read_text()
+
+
+SANDBOX_CLAUDE_MD = CONTAINER_DIR / 'sandbox-claude.md'
+
+
+@pytest.mark.parametrize('dockerfile', ['Dockerfile.alpine', 'Dockerfile.layer'])
+def test_installs_sandbox_claude_md(dockerfile):
+    """Both images install the sandbox rules as Claude Code's managed memory.
+
+    /etc/claude-code/CLAUDE.md is the Linux managed-policy location, loaded for
+    every repository. The source file is not named CLAUDE.md so Claude Code
+    working on vibedom itself does not pick it up as nested project memory.
+    """
+    text = (CONTAINER_DIR / dockerfile).read_text()
+    assert re.search(
+        r'^COPY sandbox-claude\.md /etc/claude-code/CLAUDE\.md$', text, re.MULTILINE
+    ), f"{dockerfile} must COPY sandbox-claude.md to /etc/claude-code/CLAUDE.md"
+
+
+def test_sandbox_claude_md_content():
+    text = SANDBOX_CLAUDE_MD.read_text()
+    assert text.startswith('# Vibedom sandbox\n')
+    for heading in ('## Repositories are bind mounts', '## Redacted values', '## Network'):
+        assert heading in text
