@@ -8,6 +8,7 @@ import sys
 import subprocess
 import click
 import yaml
+from vibedom import __version__
 from pathlib import Path
 from typing import Optional
 from vibedom.ssh_keys import generate_deploy_key, get_public_key
@@ -21,7 +22,7 @@ from vibedom.container_state import ContainerState, ContainerRegistry
 
 
 @click.group()
-@click.version_option()
+@click.version_option(__version__)
 def main():
     """Secure AI agent sandbox for running Claude Code and OpenCode."""
     pass

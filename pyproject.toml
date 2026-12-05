@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vibedom"
-version = "0.4.0"
+dynamic = ["version"]
 description = "Secure AI agent sandbox for Apple Silicon"
 requires-python = ">=3.11"
 dependencies = [
@@ -23,6 +23,9 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["lib"]
+
+[tool.setuptools.dynamic]
+version = {attr = "vibedom.__version__"}
 
 [tool.setuptools.package-data]
 vibedom = ["container/*", "config/*"]

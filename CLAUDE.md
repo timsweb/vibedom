@@ -330,6 +330,12 @@ Include co-authorship:
 Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
 ```
 
+### Releasing
+
+The version lives only in `lib/vibedom/__init__.py` (`__version__`); `pyproject.toml` reads it.
+Bump it in a `chore: release X.Y.Z` commit on `main`, then tag that commit `X.Y.Z` (annotated, no `v`)
+and push the branch and the tag: `git push origin main X.Y.Z`.
+
 ### Code Review Checklist
 
 - [ ] Tests pass (core logic 100%)
