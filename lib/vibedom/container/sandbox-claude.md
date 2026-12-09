@@ -8,12 +8,10 @@ any repository rule marked "vibedom sandbox only" applies to you. These rules ap
 The repositories under `/work` are bind mounts of the user's own checkouts. The user sees each edit at once and runs
 the code from the same tree.
 
-- Never use `git reset --hard`, `git checkout -- .`, `git stash`, `git rebase` or a force-push to fix your own push
-  problem.
-- A rejected push means the user's local history moved. Fetch, look, and ask the user.
+- Never use `git reset --hard`, `git checkout -- .`, `git stash` or a force-push to fix your own push problem.
+- If a push is rejected, fetch and run `git cherry origin/X HEAD`. Use `git pull --rebase` and push again only when
+  each `+` line is a commit that you made in this session. Otherwise look at the remote commits and ask the user.
 - The local branch can be ahead of the remote. Do not assume that the remote is the source of truth.
-- To push a fix when the local branch has diverged, cherry-pick onto the remote tip in a scratch `git worktree` and
-  push from there. The user's checkout stays the same.
 - If the user asks to sync the local branch to the remote, first prove that nothing is lost: `git cherry origin/X HEAD`
   shows no `+`. Then run `git branch -f backup/X-pre-sync HEAD` and `git reset --keep origin/X`. `--keep` keeps
   uncommitted files such as `.env.testing`.
